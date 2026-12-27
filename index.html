@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101a20" />
+    <title>Evergreen — City & Country</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="world"></canvas>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>EVERGREEN</strong><small>CITY & COUNTRY</small></div></div>
+        <div class="city-title"><span class="live-dot"></span><div><strong>Evergreen Bay</strong><small><span id="weather-label">CLEAR SKIES</span> &nbsp;·&nbsp; DAY 12</small></div></div>
+        <div class="top-actions"><button class="icon-btn" id="weather-btn" title="Change weather">☀</button><button class="icon-btn" id="time-btn" title="Pause time">Ⅱ</button><button class="icon-btn" id="sound-btn" title="Sound">♫</button><div class="avatar">M</div></div>
+      </header>
+      <aside class="left-panel glass" id="build-panel">
+        <div class="panel-kicker">CITY MANAGEMENT</div><h1>Build your<br><em>future.</em></h1>
+        <div class="tool-tabs"><button class="tab active" data-tab="build">BUILD</button><button class="tab" data-tab="city">CITY</button></div>
+        <div class="tool-heading"><span>TOOLS</span><span class="muted">SELECT A TOOL</span></div>
+        <div class="tool-grid" id="tool-grid">
+          <button class="tool selected" data-tool="road"><span class="tool-icon road-icon">▰</span><span>Roads</span><small>§ 120 / tile</small></button>
+          <button class="tool" data-tool="residential"><span class="tool-icon home-icon">⌂</span><span>Residential</span><small>§ 850 / lot</small></button>
+          <button class="tool" data-tool="commercial"><span class="tool-icon shop-icon">▤</span><span>Commercial</span><small>§ 1,200 / lot</small></button>
+          <button class="tool" data-tool="office"><span class="tool-icon office-icon">▥</span><span>Offices</span><small>§ 1,650 / lot</small></button>
+          <button class="tool" data-tool="park"><span class="tool-icon park-icon">♧</span><span>Parks</span><small>§ 600 / lot</small></button>
+          <button class="tool" data-tool="service"><span class="tool-icon service-icon">✚</span><span>Services</span><small>§ 2,400 / lot</small></button>
+          <button class="tool" data-tool="bulldoze"><span class="tool-icon bulldoze-icon">⌫</span><span>Bulldoze</span><small>Remove a building</small></button>
+        </div>
+        <div class="panel-hint"><span class="mouse-hint">⌖</span><span>Click the terrain to place. Roads connect automatically.</span></div>
+        <div class="budget-row"><div><small>AVAILABLE FUNDS</small><strong>§ <span id="funds">48,500</span></strong></div><button id="undo-btn" class="undo-btn">↶ &nbsp;UNDO</button></div>
+      </aside>
+      <aside class="right-panel glass">
+        <div class="right-head"><div><div class="panel-kicker">YOUR CITY AT A GLANCE</div><h2>City overview</h2></div><button class="dots">···</button></div>
+        <div class="population"><div class="population-icon">♙</div><div><small>POPULATION</small><strong id="population">2,486</strong></div><span class="growth">↗ 4.8%</span></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-label"><span>HAPPINESS</span><span class="mini-icon">♡</span></div><strong id="happiness">82<small>%</small></strong><div class="meter"><i style="width:82%"></i></div></div>
+          <div class="stat"><div class="stat-label"><span>TREASURY</span><span class="mini-icon">◉</span></div><strong>§<span id="treasury">48.5k</span></strong><div class="micro-note positive">+ §1,240 / week</div></div>
+          <div class="stat"><div class="stat-label"><span>JOBS</span><span class="mini-icon">▣</span></div><strong id="jobs">1,182</strong><div class="micro-note">92% employed</div></div>
+          <div class="stat"><div class="stat-label"><span>TRAFFIC</span><span class="mini-icon">⌁</span></div><strong id="traffic">28<small>%</small></strong><div class="meter traffic"><i style="width:28%"></i></div></div>
+        </div>
+        <div class="demand"><div class="section-line"><span>ZONE DEMAND</span><span class="muted">LIVE</span></div><div class="demand-row"><span class="demand-dot green"></span><span>Residential</span><div class="demand-bar"><i style="width:76%"></i></div><b>76</b></div><div class="demand-row"><span class="demand-dot blue"></span><span>Commercial</span><div class="demand-bar blue-bar"><i style="width:51%"></i></div><b>51</b></div><div class="demand-row"><span class="demand-dot orange"></span><span>Industrial</span><div class="demand-bar orange-bar"><i style="width:34%"></i></div><b>34</b></div></div>
+        <div class="city-event"><div class="event-icon">✦</div><div><small>COMMUNITY UPDATE</small><strong>Neighborhood blooming</strong><p>More families are looking for a place to call home.</p></div></div>
+      </aside>
+      <div class="bottom-left glass"><div class="compass">N</div><div class="map-box"><div class="map-roads"></div><div class="map-water"></div><span class="map-player"></span></div><div class="map-caption"><strong>EVERGREEN BAY</strong><small>WESTERN DISTRICT</small></div><button class="expand-map">↗</button></div>
+      <div class="mode-dock glass"><div class="mode-caption">GAME MODE</div><div class="mode-buttons"><button class="mode active" data-mode="build"><span>⌂</span><small>BUILD</small></button><button class="mode" data-mode="roam"><span>♙</span><small>ROAM</small></button><button class="mode" data-mode="drive"><span>▰</span><small>DRIVE</small></button></div></div>
+      <div class="world-label"><span class="pin">⌖</span><span id="location-label">CIVIC CENTER</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="controls-hint glass" id="controls-hint"><span>WASD</span> Move <i>·</i> <span>SHIFT</span> Run <i>·</i> <span>F</span> Enter vehicle <i>·</i> <span>V</span> Camera</div>
+      <div class="mobile-controls" id="mobile-controls"><div class="stick" id="stick"><span></span></div><div class="mobile-actions"><button id="mobile-run">RUN</button><button id="mobile-jump">↑</button><button id="mobile-enter">ENTER</button></div><div class="drive-controls"><button id="steer-left">◀</button><button id="brake">BRAKE</button><button id="gas">GAS</button><button id="steer-right">▶</button></div></div>
+      <div class="loading" id="loading"><div class="loader-mark"><span></span><span></span><span></span></div><strong>EVERGREEN BAY</strong><small>Preparing your city...</small></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
