@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a1d">
+  <title>CITYBUILDER 1 — Northstar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="CITYBUILDER 1 city simulator">
+    <canvas id="world" aria-label="Interactive city world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">C<span>1</span></div><div><strong>CITYBUILDER <em>1</em></strong><small>NORTHSTAR COUNTY</small></div></div>
+      <div class="city-title"><span class="live-dot"></span><div><strong>Northstar</strong><small>METRO AREA · REGION 04</small></div></div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-icon people">●</span><div><small>POPULATION</small><strong id="population">2,480</strong></div><span class="trend">↗</span></div>
+        <div class="metric money"><span class="metric-icon">＄</span><div><small>TREASURY</small><strong id="money">$125,000</strong></div><span id="income" class="trend">+$1,240</span></div>
+        <div class="metric happiness"><span class="metric-icon">✳</span><div><small>HAPPINESS</small><strong id="happiness">78%</strong></div><span class="trend">↗</span></div>
+        <div class="datebox"><span id="weather-icon">☀</span><div><strong id="clock">08:00</strong><small id="date">MON · MAY 12</small></div></div>
+      </div>
+      <button id="menu-button" class="icon-button" aria-label="Open city menu">☰</button>
+    </header>
+
+    <section class="left-rail">
+      <button class="rail-button active" data-mode="build"><span>▦</span><small>BUILD</small></button>
+      <button class="rail-button" data-mode="roam"><span>♟</span><small>ROAM</small></button>
+      <button class="rail-button" data-mode="drive"><span>⌁</span><small>DRIVE</small></button>
+      <div class="rail-separator"></div>
+      <button class="rail-button" id="map-button"><span>▧</span><small>MAP</small></button>
+      <button class="rail-button" id="stats-button"><span>◷</span><small>CITY</small></button>
+      <div class="rail-bottom"><span class="connection"></span><small>ALL SYSTEMS<br>OPERATIONAL</small></div>
+    </section>
+
+    <div class="tool-context" id="tool-context"><span class="context-key">BUILD</span><span id="context-label">Select a road or building, then click the city</span></div>
+    <section class="right-controls">
+      <button class="round-control" id="zoom-in" title="Zoom in">＋</button><button class="round-control" id="zoom-out" title="Zoom out">−</button>
+      <div class="control-divider"></div>
+      <button class="round-control" id="home-camera" title="Center camera">⌂</button>
+      <button class="round-control" id="weather-button" title="Change weather">☼</button>
+      <button class="round-control" id="save-button" title="Save city">▣</button>
+    </section>
+
+    <aside class="city-card panel">
+      <div class="card-head"><div><small class="eyebrow">CITY OVERVIEW</small><h2>Northstar <span class="level">LVL 04</span></h2></div><button class="dots" id="overview-button">···</button></div>
+      <div class="growth"><span>City growth</span><strong>+4.8%</strong><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="card-stats"><div><small>JOBS</small><b id="jobs">1,320</b></div><div><small>HOUSING</small><b id="housing">82%</b></div><div><small>TRAFFIC</small><b id="traffic">LIGHT</b></div></div>
+      <div class="service-line"><span class="service-dot green"></span>Power &amp; water stable <b>98%</b></div>
+    </aside>
+
+    <aside class="event-toast panel" id="event-toast"><span class="event-symbol">✦</span><div><strong>Good morning, Mayor</strong><small>Your city is growing steadily. Keep services connected.</small></div><button id="dismiss-toast">×</button></aside>
+
+    <div class="mode-hint" id="mode-hint"><span>WASD</span> move <span>SHIFT</span> run <span>SPACE</span> jump <span>E</span> interact</div>
+    <div class="drive-hud" id="drive-hud"><small>VEHICLE STATUS</small><strong>0 <small>KM/H</small></strong><div class="speed-track"><i></i></div><span>◉ FUEL <b>84%</b></span></div>
+
+    <nav class="build-panel panel" id="build-panel">
+      <div class="build-top"><div><small class="eyebrow">CITY TOOLKIT</small><strong>Build your city</strong></div><button id="bulldozer" title="Bulldozer">⌫</button><button id="collapse-build" title="Collapse">⌄</button></div>
+      <div class="category-row" id="categories">
+        <button class="category active" data-category="roads"><span>╱</span>Roads</button>
+        <button class="category" data-category="zones"><span>▦</span>Zones</button>
+        <button class="category" data-category="city"><span>▥</span>City</button>
+        <button class="category" data-category="nature"><span>♧</span>Nature</button>
+        <button class="category" data-category="services"><span>✚</span>Services</button>
+        <button class="category" data-category="utilities"><span>ϟ</span>Utilities</button>
+      </div>
+      <div class="asset-row" id="assets"></div>
+      <div class="build-footer"><span><i class="mouse-icon">⌖</i> Click to place <b>·</b> Drag to pan</span><span id="tool-cost">ROAD · $250 / tile</span></div>
+    </nav>
+
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="stick-zone" id="stick-zone"><div class="stick" id="stick"></div></div>
+      <div class="mobile-actions"><button id="mobile-run">RUN</button><button id="mobile-jump">↑</button><button id="mobile-interact">E</button></div>
+      <div class="drive-controls" id="drive-controls"><button data-drive="left">◀</button><button data-drive="accelerate">▲</button><button data-drive="brake">▼</button><button data-drive="right">▶</button></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <dialog id="modal" class="modal panel"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></dialog>
+    <footer class="bottom-status"><span>◉ NORTHSTAR METRO</span><span>BUILD 1.0.4 <b>·</b> AUTOSAVE ON</span><span>● 24 FPS TARGET</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
